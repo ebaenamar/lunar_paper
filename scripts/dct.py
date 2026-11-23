@@ -51,7 +51,8 @@ PARAMS = {
                 ebn0_req_coded=2.5),
     # Chain example (links 1, 3, 5)
     "chain": dict(cell_delay_s=10e-3, relay_processing_s=1.0, duty_relay=0.83,
-                  trunk_pass_h=8.0, orbit_h=30.0, rover_rate=1e6),
+                  trunk_pass_h=8.0, orbit_h=30.0, rover_rate=1e6,
+                  max_relay_gap_h=5.57),  # largest relay gap from contact_timeline.py
 }
 
 # ----------------------------------------------------------------------------
@@ -206,7 +207,7 @@ def chain(P, cols):
     hops = [("1 rover-gateway", l1["rb"], l1["margin"], l1["r3"], c["cell_delay_s"] + l1["r"] / C, 1.0),
             ("3 gateway-relay", l3["rb"], l3["margin"], l3["r3"], l3["r"] / C + c["relay_processing_s"], c["duty_relay"]),
             ("5 relay-Earth", l5["rb"], l5["margin"], l5["r3"], l5["r"] / C, duty5)]
-    gap3 = (1 - c["duty_relay"]) * c["orbit_h"] * 3600
+    gap3 = c["max_relay_gap_h"] * 3600  # largest gap, not the mean (1 - duty) x orbit
     gap5 = (24 - c["trunk_pass_h"]) * 3600
     return hops, gap3, gap5
 
@@ -246,8 +247,9 @@ if __name__ == "__main__":
           (sum(h[4] for h in hops), gap3 / 3600, gap5 / 3600))
     print("gateway buffer for 1 Mbps over link-3 gap: %.2f GB" % (1e6 * gap3 / 8e9))
     agg = hops[1][1] * hops[1][5]
-    print("relay buffer for %.1f Mbps over trunk gap: %.1f GB; trunk drain needs %.1f Mbps"
-          % (agg / 1e6, agg * gap5 / 8e9, agg / hops[2][5] / 1e6))
+    print("relay buffer for %.1f Mbps over trunk gap: %.1f GB (mean); %.1f GB if it receives %.0f Mbps throughout;"
+          " trunk drain needs %.1f Mbps"
+          % (agg / 1e6, agg * gap5 / 8e9, hops[1][1] * gap5 / 8e9, hops[1][1] / 1e6, agg / hops[2][5] / 1e6))
     # 99.9 % availability check of Sec. VII-D: ITU-R P.618 slant attenuation at 20 deg
     # quoted in v2 (8.6 / 19.1 / 10.7 dB), with the sky-noise rise that accompanies it.
     t, d = PARAMS["trunk"], PARAMS["dss34_k"]

@@ -10,9 +10,9 @@
 \node[col] at (3.8,-0.8) {Surface gateway\\(lander, mast, habitat)};
 \stack{g}{3.8}{{S- and Ka-band radios}/cell, {NR PHY; Ka modem}/cell, {gNB, local 5G core}/cell, {IP $\leftrightarrow$ bundle (BPv7)}/dtn, {Local services, cache}/app}
 \node[col] at (7.6,-0.8) {Relay\\(regenerative)};
-\stack{r}{7.6}{{Ka / S / optical}/ccsds, {Proximity-1, USLP}/ccsds, {LTP}/ccsds, {BPv7 node, CGR, BPSec}/dtn, {Navigation signal}/app}
+\stack{r}{7.6}{{Ka / S / optical}/ccsds, {Proximity-1, USLP}/ccsds, {LTP}/ccsds, {BPv7 node, CGR, BPSec}/dtn, {Store-and-forward services}/app}
 \node[col] at (11.4,-0.8) {Deep-space station\\(Earth)};
-\stack{e}{11.4}{{Ka / X / optical}/ccsds, {USLP, SLE}/ccsds, {LTP}/ccsds, {BPv7 node}/dtn, {CFDP, mission ops}/app}
+\stack{e}{11.4}{{Ka / X / optical}/ccsds, {USLP}/ccsds, {LTP}/ccsds, {BPv7 node}/dtn, {CFDP; SLE to mission ops}/app}
 \node[col] at (15.2,-0.8) {Earth user\\(science center)};
 \stack{s}{15.2}{{Terrestrial network}/layer, {IP}/layer, {TCP / QUIC}/layer, {BPv7 endpoint}/dtn, {Application}/app}
 % links between stacks

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 9mm,
+  b/.style={draw, rounded corners=2pt, align=center, minimum width=4.1cm, minimum height=1.0cm, inner sep=3pt},
+  trig/.style={b, fill=black!6},
+  stud/.style={b, fill=highc!12},
+  dec/.style={b, fill=lowc!14},
+  a/.style={-{Stealth[length=2mm]}, thick, black!60},
+  xd/.style={-{Stealth[length=2mm]}, densely dashed, black!45}]
+\node[trig] (m) {\textbf{In-situ measurements}\\ calibrated S/Ka data};
+\node[stud, right=of m] (mm) {\textbf{Validated channel models}\\ coverage, fringe, fading};
+\node[dec, right=of mm] (h) {\textbf{Handover and gap filling}\\ predictor, RIS, ridge repeaters};
+\node[trig, below=of m] (t) {\textbf{Lunar time scale}\\ realization of TCL};
+\node[stud, right=of t] (tt) {\textbf{Timing without GNSS}\\ timing advance, replay, PNT};
+\node[dec, right=of tt] (p) {\textbf{3GPP lunar profile}\\ and DTN security};
+\node[trig, below=of t] (s) {\textbf{Spectrum and hardware}\\ WRC-27, qualified tubes};
+\node[stud, right=of s] (ss) {\textbf{Bands above 28.35 GHz}\\ backhaul, crosslinks};
+\node[dec, right=of ss] (q) {\textbf{Inter-relay mesh}\\ surface backbone};
+\node[trig, below=of s] (d) {\textbf{Operational traffic}\\ first surface networks};
+\node[stud, right=of d] (dd) {\textbf{Capacity under gaps}\\ statistical bound};
+\node[dec, right=of dd] (g) {\textbf{5G-to-DTN gateway}\\ low-orbit tier if users grow};
+\foreach \u/\v in {m/mm,mm/h,t/tt,tt/p,s/ss,ss/q,d/dd,dd/g} \draw[a] (\u) -- (\v);
+\draw[xd] (g.east) -- ++(0.45,0) |- (p.east);
+\draw[xd] (tt.north) -- (mm.south);
+\end{tikzpicture}

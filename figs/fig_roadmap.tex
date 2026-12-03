@@ -7,9 +7,9 @@
 % column x positions
 \def\xa{2.5} \def\xb{7.55} \def\xc{12.6}
 % horizon headers, one hue of increasing depth
-\node[hor, fill=highc!14, text=highc!80!black] at (\xa,0.12) {Horizon 1: Links\\[-1pt]{\scriptsize\mdseries 2026--2028}};
-\node[hor, fill=highc!30, text=highc!85!black] at (\xb,0.12) {Horizon 2: Networks\\[-1pt]{\scriptsize\mdseries 2028--2032}};
-\node[hor, fill=highc!55, text=white] at (\xc,0.12) {Horizon 3: Infrastructure\\[-1pt]{\scriptsize\mdseries from 2032}};
+\node[hor, fill=highc!14, text=highc!80!black] at (\xa,0.12) {Horizon 1: Links\\[-1pt]{\scriptsize\mdseries before in-situ data; indicative 2026--2028}};
+\node[hor, fill=highc!30, text=highc!85!black] at (\xb,0.12) {Horizon 2: Networks\\[-1pt]{\scriptsize\mdseries relays operating; indicative 2028--2032}};
+\node[hor, fill=highc!55, text=white] at (\xc,0.12) {Horizon 3: Infrastructure\\[-1pt]{\scriptsize\mdseries sustained presence; indicative from 2032}};
 \draw[-{Stealth[length=5pt]}, highc!60, line width=1pt] (\xa,1.2) -- (\xc+\cw,1.2);
 % rows: top y and height
 \foreach \y/\h/\name in {0/2.35/{Missions and\\assets}, -2.5/1.75/{Network\\state}, -4.4/1.95/{Standards and\\regulation}, -6.5/1.75/{Dominant design\\problem}} {
